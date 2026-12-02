@@ -5,6 +5,6 @@ for f in neon/*.parquet; do
     duckdb -c "
 select *
 from '$f'
-qualify row_number() over (partition by group_col order by ts) <= 5
+qualify row_number() over (partition by source_id, site_id order by readout_time) <= 5
 "
 done
