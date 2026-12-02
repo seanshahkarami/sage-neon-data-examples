@@ -8,4 +8,7 @@ podman run --rm --network=host kcat-avro \
 	-t "${1}" \
 	-o -10 \
 	-e \
-	-q
+	-q |
+jq 'map_values(if type == "object" and length == 1 then .[] else . end)'
+# the jq portion unstacks avro fields like
+# {"error_field": {"boolean": false}} -> {"error_field": false}
