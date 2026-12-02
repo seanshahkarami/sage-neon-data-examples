@@ -2,5 +2,9 @@
 
 for f in neon/*.parquet; do
     echo "${f}"
-    duckdb -c "select * from '$f' limit 5"
+    duckdb -c "
+select *
+from '$f'
+qualify row_number() over (partition by group_col order by ts) <= 5
+"
 done
