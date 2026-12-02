@@ -1,6 +1,7 @@
 #!/usr/bin/env -S duckdb -f
 
 .timer on
+.echo on
 
 copy (
     select
