@@ -4,15 +4,11 @@ This repo has some of my personal data examples using NEON data within Sage.
 
 ## Setup
 
-A lot of the tools are built on [kcat](https://github.com/edenhill/kcat)... the only problem is, the typical builds I've found do not come with Avro decoding included...
+The only real dependency is Redpanda's [RPK](https://docs.redpanda.com/streaming/current/get-started/intro-to-rpk/). It's a general CLI tool for interacting with Kafka.
 
-To address this, I've provided a Dockerfile which builds kcat with Avro included. You can build it with:
+_I may have already installed rpk on a node, so check first! You may already have it!_
 
-```sh
-podman build -t kcat-avro kcat-avro/
-```
-
-Once that's built, I have a few tools to export data.
+Once that's installed, I have a few tools to export data.
 
 * `list-topics`: List the topics from the broker.
 * `preview-topic`: Show the latest 10 items for a topic.
