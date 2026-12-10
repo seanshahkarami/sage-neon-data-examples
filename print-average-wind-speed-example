@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -euo pipefail
+
+rpk topic consume reading.sensor.csat3b --use-schema-registry=value --schema-context . -f '%v\n' -o @-30m:end |
+duckdb -c "
+select
+	avg(ux_wind_speed) as avg_ux_wind_speed,
+        avg(uy_wind_speed) as avg_uy_wind_speed,
+        avg(uz_wind_speed) as avg_uz_wind_speed,
+	count(*) as num_samples
+from read_json('/dev/stdin')
+"
